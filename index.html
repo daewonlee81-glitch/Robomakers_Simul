@@ -922,7 +922,10 @@ function makeRobot(team, idx){
   r.body=new CANNON.Body({mass:r.mass,material:MAT.robot,linearDamping:0.05,angularDamping:0.1});
   r.shapeBox=chamferBox(r.hl,r.H/2,r.hw); { const c=Math.min(r.hl,r.hw)*0.3, R=Math.max(Math.hypot(r.hl,r.hw-c),Math.hypot(r.hl-c,r.hw)); r.spinR=R; r.shapeCyl=new CANNON.Cylinder(R,R,r.H,20); } r.shapeNow='box'; r.wallT=0; r.spinHold=0;
   r.body.addShape(r.shapeBox);
-  r.body.angularFactor.set(0,1,0); r.body.userData={kind:'robot',ent:r}; world.addBody(r.body);
+  r.body.angularFactor.set(0,1,0);
+  // 축구: 로봇은 바닥에서 뜨지 않음. (공이 앞면을 타고 구르는 마찰이 로봇을 들어 올려 공이 로봇 아래로 들어가던 문제) 오셀로는 경기장 밖으로 떨어져야 하므로 그대로 둠
+  if(RS.type==='soccer') r.body.linearFactor.set(1,0,1);
+  r.body.userData={kind:'robot',ent:r}; world.addBody(r.body);
   // 상대 로봇과 부딪힌 기록: 누가 밀었는지(상대가 나를 향해 더 빨리 다가왔는지)
   r.body.addEventListener('collide',e=>{ const u=e.body&&e.body.userData; if(!u||u.kind!=='robot'||u.ent.team===r.team) return; const o=u.ent;
     const dx=r.x-o.x, dz=r.z-o.z, d=Math.hypot(dx,dz)||1, nx=dx/d, nz=dz/d;
