@@ -85,3 +85,7 @@ MRC 축구 · 로보레이브 SoccerBot RC · 로봇배틀 오셀로를 크롬�
 ## 저작권 표기
 - 부품 데이터: LDraw.org Parts Library (CC BY 4.0)
 - three.js (MIT), cannon-es (MIT), PeerJS (MIT)
+
+### 주최 로고
+- WRL 종목(MRC 축구 · 로봇배틀 오셀로)은 IREA 로고, 로보레이브 SoccerBot RC는 RoboRAVE 로고를 화면 위 점수판 옆과 경기장(축구: 사이드라인 바깥 광고판, 오셀로: 경기장 옆면)에 표시합니다.
+- 로고 파일: `logos/irea.png`, `logos/roborave.png` — 로고를 바꾸려면 같은 이름으로 파일만 교체하면 됩니다.
